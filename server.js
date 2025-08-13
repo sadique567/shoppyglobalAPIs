@@ -81,6 +81,28 @@ app.get("/api/getdata", async (req, res) => {
   }
 });
 
+// Get single product by id
+app.get("/api/getdata/:id", async (req, res) => {
+  try {
+    const productId = req.params.id;
+
+    // findOne because tumhare MongoDB me 'id' field numeric/string ho sakta hai
+    const product = await ShoppyGlobalSchemasModel.findOne(
+      { id: productId },
+      { _id: 0, __v: 0 }
+    );
+
+    if (!product) {
+      return res.status(404).json({ message: "Product not found" });
+    }
+
+    res.status(200).json(product);
+  } catch (err) {
+    res.status(500).json({ message: "Error Fetching Product", error: err.message });
+  }
+});
+
+
 // Get Users
 app.get('/api/getUser', async (req, res) => {
   try {
