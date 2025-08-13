@@ -52,6 +52,7 @@ app.post("/api/login", async (req, res) => {
     if (!user) return res.status(404).json({ message: "User not found" });
     if (user.userPassword !== userPassword) return res.status(401).json({ message: "Invalid password" });
 
+    // eslint-disable-next-line no-undef
     const accessToken = jwt.sign({ userEmail }, process.env.JWT_SECRET);
     res.status(200).json({ message: "Login successful", token: accessToken });
   } catch (e) {
