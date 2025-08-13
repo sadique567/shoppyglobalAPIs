@@ -15,8 +15,9 @@ app.use(bodyParser.json());
 
 const mongoUri = process.env.MONGO_URI;
 
+// ,{ serverSelectionTimeoutMS: 30000}git
 mongoose
-  .connect(mongoUri ,{ serverSelectionTimeoutMS: 30000})
+  .connect(mongoUri )
   .then(() => {
     console.log("DB Connected");
   })
@@ -108,11 +109,14 @@ app.get("/api/getdata" , async (req , res)=>{
 // ----------get all user---------
 
 app.get('/api/getUser' ,async (req , res)=>{
-  try{
-    const getUsers = await RegistrationModel.find({} ,  { _id: 0, __v: 0 });
-res.status(200).json(getUsers);
-  }
-   catch(err){
-    res.status(500).json({message :  "Error Fetching Data" , error : err.message})
- }
+    console.log("User path on router instance");
+  res.send("hello!!!!!!!............");
+
+//   try{
+//     const getUsers = await RegistrationModel.find({} ,  { _id: 0, __v: 0 });
+// res.status(200).json(getUsers);
+//   }
+//    catch(err){
+//     res.status(500).json({message :  "Error Fetching Data" , error : err.message})
+//  }
 });
